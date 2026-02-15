@@ -1,72 +1,278 @@
+:root {
+    --primary-color: #00f3ff; /* Неоновый голубой */
+    --secondary-color: #ff00ff; /* Неоновый розовый */
+    --bg-dark: #0a0a12; /* Очень темный фон */
+    --bg-card: #161625; /* Фон карточек */
+    --text-light: #ffffff;
+    --text-dim: #b0b0b0;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    line-height: 1.6;
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
     margin: 0;
     padding: 0;
-    background-color: #f4f4f4;
-    color: #333;
+    line-height: 1.6;
 }
 
+h1, h2, h3, .logo {
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+}
+
+/* Header */
 header {
-    background: #333;
-    color: #fff;
-    padding: 1rem 0;
-    text-align: center;
+    background: rgba(10, 10, 18, 0.9);
+    backdrop-filter: blur(10px);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-sizing: border-box;
 }
 
-header h1 {
-    margin: 0;
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
 }
 
 nav ul {
-    padding: 0;
     list-style: none;
-    text-align: center;
+    display: flex;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
 }
 
-nav ul li {
-    display: inline;
-    margin: 0 10px;
-}
-
-nav ul li a {
-    color: #fff;
+nav a {
+    color: var(--text-light);
     text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
 }
 
-main {
-    padding: 20px;
-    max-width: 800px;
-    margin: 0 auto;
-    background: #fff;
-    margin-top: 20px;
-    border-radius: 5px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+nav a:hover {
+    color: var(--primary-color);
 }
 
-section {
-    margin-bottom: 20px;
+.btn-shop {
+    border: 1px solid var(--primary-color);
+    padding: 5px 15px;
+    border-radius: 20px;
+    color: var(--primary-color) !important;
 }
 
-button {
-    background: #333;
-    color: #fff;
-    border: 0;
-    padding: 10px 20px;
-    cursor: pointer;
-    border-radius: 5px;
+.btn-shop:hover {
+    background: var(--primary-color);
+    color: #000 !important;
+    box-shadow: 0 0 15px var(--primary-color);
 }
 
-button:hover {
-    background: #555;
-}
-
-footer {
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    padding: 10px;
-    background: #333;
-    color: #fff;
-    position: fixed;
-    bottom: 0;
+    background: radial-gradient(circle at center, #1a1a2e 0%, #000000 100%);
+    position: relative;
+    overflow: hidden;
+    padding-top: 60px;
+}
+
+.hero-content {
+    z-index: 2;
+    max-width: 800px;
+    padding: 20px;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: var(--text-dim);
+    margin-bottom: 2rem;
+}
+
+.cta-button {
+    background: linear-gradient(90deg, var(--secondary-color), #bc13fe);
+    color: white;
+    padding: 15px 40px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: inline-block;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px rgba(255, 0, 255, 0.6);
+}
+
+/* Cards Section */
+#cards {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 40px auto 0;
+}
+
+.card {
+    background: var(--bg-card);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.4s, box-shadow 0.4s;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    z-index: 10;
+}
+
+.card[data-rarity="legendary"]:hover {
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+    border-color: gold;
+}
+
+.card[data-rarity="epic"]:hover {
+    box-shadow: 0 0 20px rgba(188, 19, 254, 0.4);
+    border-color: #bc13fe;
+}
+
+.card[data-rarity="rare"]:hover {
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+    border-color: var(--primary-color);
+}
+
+.card-image-placeholder {
+    height: 300px;
+    background: #2a2a3d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+/* Если есть картинка, placeholder скрывается или заменяется через img */
+.card img {
     width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-info {
+    padding: 20px;
+    text-align: left;
+}
+
+.card-info h3 {
+    margin: 0 0 10px;
+    font-size: 1.3rem;
+}
+
+.card-info p {
+    margin: 0 0 10px;
+    font-size: 0.9rem;
+    color: var(--text-dim);
+}
+
+.rarity {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+[data-rarity="legendary"] .rarity { color: #ffd700; }
+[data-rarity="epic"] .rarity { color: #bc13fe; }
+[data-rarity="rare"] .rarity { color: var(--primary-color); }
+
+/* Features */
+#gameplay {
+    padding: 80px 20px;
+    background: #0e0e1a;
+}
+
+.features {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.feature-item {
+    flex: 1;
+    min-width: 250px;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 30px;
+    border-radius: 10px;
+    border-left: 3px solid var(--primary-color);
+}
+
+.feature-item h3 {
+    color: var(--primary-color);
+}
+
+/* Footer */
+footer {
+    background: #050508;
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--text-dim);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.socials {
+    margin-top: 20px;
+}
+
+.socials a {
+    color: var(--text-light);
+    margin: 0 10px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.socials a:hover {
+    color: var(--primary-color);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.5rem; }
+    nav ul { display: none; } /* Для простоты скрываем меню на мобильных */
 }

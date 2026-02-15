@@ -3,36 +3,94 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Мой первый сайт</title>
+    <title>Vibes TCG - Карточная Игра Будущего</title>
     <link rel="stylesheet" href="style.css">
+    <!-- Шрифт для заголовков (пример) -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <header>
-        <h1>Добро пожаловать на мой сайт!</h1>
+        <div class="logo">VIBES TCG</div>
         <nav>
             <ul>
                 <li><a href="#home">Главная</a></li>
-                <li><a href="#about">О нас</a></li>
-                <li><a href="#contact">Контакты</a></li>
+                <li><a href="#cards">Коллекция</a></li>
+                <li><a href="#gameplay">Как играть</a></li>
+                <li><a href="#shop" class="btn-shop">Магазин</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
-        <section id="home">
-            <h2>Главная страница</h2>
-            <p>Это пример простого сайта на HTML, CSS и JavaScript.</p>
-            <button id="clickMeBtn">Нажми меня</button>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Почувствуй Вайб Битвы</h1>
+                <p>Собирай уникальные карты, создавай непобедимые колоды и сражайся в мире Vibes TCG.</p>
+                <a href="#cards" class="cta-button">Смотреть Карты</a>
+            </div>
+            <!-- Сюда пользователь добавит изображение героя/фона -->
+            <div class="hero-bg-placeholder"></div>
         </section>
 
-        <section id="about">
-            <h2>О нас</h2>
-            <p>Здесь может быть информация о вас или вашем проекте.</p>
+        <section id="cards">
+            <h2>Легендарные Карты</h2>
+            <div class="cards-grid">
+                <!-- Пример карточки 1 -->
+                <div class="card" data-rarity="legendary">
+                    <div class="card-image-placeholder">IMG 1</div>
+                    <div class="card-info">
+                        <h3>Неоновый Рыцарь</h3>
+                        <p>Сила: 8 | Защита: 6</p>
+                        <span class="rarity">Легендарная</span>
+                    </div>
+                </div>
+                <!-- Пример карточки 2 -->
+                <div class="card" data-rarity="epic">
+                    <div class="card-image-placeholder">IMG 2</div>
+                    <div class="card-info">
+                        <h3>Кибер-Маг</h3>
+                        <p>Сила: 5 | Защита: 4</p>
+                        <span class="rarity">Эпическая</span>
+                    </div>
+                </div>
+                <!-- Пример карточки 3 -->
+                <div class="card" data-rarity="rare">
+                    <div class="card-image-placeholder">IMG 3</div>
+                    <div class="card-info">
+                        <h3>Теневой Ассасин</h3>
+                        <p>Сила: 7 | Защита: 3</p>
+                        <span class="rarity">Редкая</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gameplay">
+            <h2>Особенности Игры</h2>
+            <div class="features">
+                <div class="feature-item">
+                    <h3>Стратегия</h3>
+                    <p>Каждый ход имеет значение. Комбинируй эффекты карт для победы.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Коллекционирование</h3>
+                    <p>Сотни уникальных карт с разной редкостью и стилем.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Турниры</h3>
+                    <p>Сражайся с лучшими игроками и получай эксклюзивные награды.</p>
+                </div>
+            </div>
         </section>
     </main>
 
     <footer>
-        <p>&copy; 2024 Мой сайт</p>
+        <p>&copy; 2026 Vibes TCG. Все права защищены.</p>
+        <div class="socials">
+            <a href="#">Discord</a>
+            <a href="#">Twitter</a>
+            <a href="#">Instagram</a>
+        </div>
     </footer>
 
     <script src="script.js"></script>
